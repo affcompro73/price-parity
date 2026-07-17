@@ -1,0 +1,97 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "criteo.com", "criteo.net",
+        "bluekai.com", "bkrtx.com",
+        "liveramp.com", "rlcdn.com", "pippio.com",
+        "tapad.com",
+        "agkn.com",
+        "demdex.net", "everesttech.net",
+        "mathtag.com",
+        "bidswitch.net",
+        "adsrvr.org",
+        "addthis.com", "sharethis.com",
+        "scorecardresearch.com",
+        "quantserve.com", "quantcount.com",
+        "exelator.com",
+        "dotomi.com",
+        "id5-sync.com",
+        "adnxs.com",
+        "eyeota.net",
+        "crwdcntrl.net",
+        "ml314.com",
+        "narrative.io",
+        "throtle.io",
+        "zeotap.com",
+        "adform.net",
+        "casalemedia.com",
+        "pubmatic.com",
+        "openx.net",
+        "smartadserver.com",
+        "1rx.io",
+        "33across.com"
+      ],
+      "resourceTypes": ["sub_frame", "script", "xmlhttprequest", "image", "ping", "media", "websocket", "other"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id",
+              "gclid", "gclsrc", "dclid", "gbraid", "wbraid",
+              "fbclid", "msclkid", "ttclid", "twclid", "yclid", "epik",
+              "mc_eid", "mc_cid",
+              "irclickid", "irgwc",
+              "_hsenc", "_hsmi",
+              "oly_enc_id", "oly_anon_id",
+              "vero_id", "vero_conv",
+              "wickedid", "s_kwcid", "ef_id",
+              "cjevent", "cjdata",
+              "rtoken", "ranMID", "ranEAID", "ranSiteID"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "referer", "operation": "remove" }
+      ]
+    },
+    "condition": {
+      "domainType": "thirdParty",
+      "resourceTypes": ["script", "xmlhttprequest", "image", "sub_frame", "ping", "media"]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "sec-gpc", "operation": "set", "value": "1" }
+      ]
+    },
+    "condition": {
+      "resourceTypes": ["main_frame", "sub_frame", "script", "xmlhttprequest", "ping", "other"]
+    }
+  }
+]

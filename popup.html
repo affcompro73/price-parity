@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="logo">⚖️ Price Parity</div>
+    <div class="tagline">Your price vs. what a stranger pays</div>
+  </header>
+
+  <section id="shield-card">
+    <div class="shield-text">
+      <div class="shield-title">🛡️ Tracking-signal shield</div>
+      <div class="shield-sub" id="shield-status">Blocking 35+ data brokers · stripping tracking links · sending GPC opt-out</div>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="shield-toggle">
+      <span class="slider"></span>
+    </label>
+  </section>
+
+  <main>
+    <div id="state-idle" class="state">
+      <button id="check-btn" class="primary">Check this page's price</button>
+      <p class="hint">Open a product page, then hit check.</p>
+    </div>
+
+    <div id="state-loading" class="state hidden">
+      <div class="spinner"></div>
+      <p>Fetching this product as an anonymous shopper…</p>
+    </div>
+
+    <div id="state-result" class="state hidden">
+      <div class="compare">
+        <div class="price-card you">
+          <div class="label">YOU see</div>
+          <div class="value" id="user-price">—</div>
+        </div>
+        <div class="vs">vs</div>
+        <div class="price-card anon">
+          <div class="label">ANONYMOUS sees</div>
+          <div class="value" id="anon-price">—</div>
+        </div>
+      </div>
+      <div id="verdict" class="verdict"></div>
+      <div id="meta" class="meta"></div>
+      <button id="recheck-btn" class="secondary">Check again</button>
+    </div>
+
+    <div id="state-error" class="state hidden">
+      <div class="error" id="error-msg"></div>
+      <button id="retry-btn" class="secondary">Try again</button>
+    </div>
+  </main>
+
+  <section id="product-history-section" class="hidden">
+    <h2>This product's price history</h2>
+    <div id="product-history-summary" class="ph-summary"></div>
+    <div id="product-history"></div>
+  </section>
+
+  <section id="history-section" class="hidden">
+    <h2>Recent checks</h2>
+    <div id="history"></div>
+  </section>
+
+  <footer>
+    <details>
+      <summary>What this can and can't catch</summary>
+      <p><b>Catches:</b> cookie/account-based personalized pricing — the price tied to your browsing history and login on that site.</p>
+      <p><b>Doesn't catch:</b> pricing based on your IP address or region (both requests leave your machine), or prices only rendered by JavaScript in the anonymous copy. If a check says "can't verify," it's being honest, not broken.</p>
+    </details>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
