@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Price Parity</title>
+<style>
+  body { background:#0f1420; color:#e8ecf4; font-family:-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.7; }
+  .wrap { max-width:720px; margin:0 auto; padding:48px 24px; }
+  h1 { font-size:28px; } h2 { font-size:18px; margin-top:28px; }
+  p, li { color:#aab6cc; font-size:15px; } ul { padding-left:22px; margin-top:8px; }
+  .tldr { background:#161d2e; border:1px solid #1e2637; border-left:3px solid #7fe0a7; border-radius:8px; padding:16px 20px; margin:20px 0; }
+  .tldr b { color:#7fe0a7; }
+  a { color:#8b96ab; }
+  .updated { color:#667088; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Price Parity — Privacy Policy</h1>
+  <p class="updated">Last updated: July 16, 2026</p>
+
+  <div class="tldr"><b>The short version:</b> Price Parity collects nothing, transmits nothing, and stores everything locally in your browser. We do not have servers that receive user data. We could not sell your data if we wanted to, because we never possess it.</div>
+
+  <h2>What the extension does with data</h2>
+  <ul>
+    <li><b>Price checks:</b> When you click "Check this page's price," the extension reads the price displayed on your current page and fetches the same page once, without cookies, directly from your browser to the retailer. No third party (including us) is involved in that request.</li>
+    <li><b>Price history:</b> Prices of product pages you visit are saved in your browser's local extension storage (chrome.storage.local) so the extension can alert you to changes. This data never leaves your device. Uninstalling the extension deletes it.</li>
+    <li><b>Tracking-Signal Shield:</b> Blocking and header rules run entirely inside Chrome via the declarativeNetRequest API. The extension does not observe, log, or transmit your browsing activity.</li>
+  </ul>
+
+  <h2>What we collect</h2>
+  <p>Nothing. The extension has no analytics, no telemetry, no error reporting, no account system, and no remote servers.</p>
+
+  <h2>What we share or sell</h2>
+  <p>Nothing, with anyone, ever. There is nothing to share.</p>
+
+  <h2>Permissions explained</h2>
+  <ul>
+    <li><b>Access to all websites:</b> needed because personalized pricing happens across the whole retail web — the extension must be able to read the price on whatever store you're shopping and fetch that page's anonymous copy.</li>
+    <li><b>Storage:</b> keeps your price history on your device.</li>
+    <li><b>declarativeNetRequest:</b> powers the tracker-blocking shield inside the browser.</li>
+    <li><b>Offscreen:</b> parses fetched pages on-device (a technical requirement of Chrome's extension architecture).</li>
+  </ul>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy ever changes, the change will be visible in this document and in the extension's changelog before it takes effect. Any future feature that would involve data leaving your device will be opt-in, clearly labeled, and off by default.</p>
+
+  <h2>Contact</h2>
+  <p>Questions: ecogreengrowth@gmail.com</p>
+
+  <p><a href="index.html">← Back to Price Parity</a></p>
+</div>
+</body>
+</html>

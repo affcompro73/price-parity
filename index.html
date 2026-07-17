@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Parity — Catch personalized pricing in the act</title>
+<meta name="description" content="Free Chrome extension that shows the price a site shows YOU vs an anonymous shopper. Block data brokers. Get price-hike alerts. 100% private.">
+<style>
+  :root {
+    --bg: #0f1420; --card: #161d2e; --line: #1e2637;
+    --text: #e8ecf4; --muted: #8b96ab; --dim: #667088;
+    --blue: #2f6df6; --red: #ff8fa3; --green: #7fe0a7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero { padding: 72px 0 56px; text-align: center; }
+  .hero h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.2; font-weight: 800; }
+  .hero h1 em { color: var(--red); font-style: normal; }
+  .hero p.sub { color: var(--muted); font-size: 18px; margin: 18px auto 0; max-width: 620px; }
+  .cta { display: inline-block; margin-top: 28px; padding: 14px 32px; background: var(--blue); color: #fff; font-weight: 700; font-size: 16px; border-radius: 10px; text-decoration: none; }
+  .cta:hover { background: #2558d0; }
+  .cta-note { color: var(--dim); font-size: 13px; margin-top: 10px; }
+
+  .demo { margin: 8px auto 0; max-width: 560px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .demo .row { display: flex; gap: 10px; align-items: stretch; }
+  .pcard { flex: 1; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 8px; text-align: center; }
+  .pcard .lab { font-size: 10px; letter-spacing: .1em; color: var(--dim); }
+  .pcard .val { font-size: 26px; font-weight: 800; margin-top: 4px; }
+  .pcard.you .val { color: var(--red); }
+  .pcard.anon .val { color: var(--green); }
+  .vs { align-self: center; color: var(--dim); }
+  .demo .verdict { margin-top: 14px; background: #3a1420; color: var(--red); border-radius: 8px; padding: 10px 14px; font-size: 14px; text-align: left; }
+
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: 26px; margin-bottom: 8px; }
+  section p.lead { color: var(--muted); max-width: 640px; }
+
+  .feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
+  .feat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .feat .ico { font-size: 26px; }
+  .feat h3 { font-size: 16px; margin: 10px 0 6px; }
+  .feat p { color: var(--muted); font-size: 14px; }
+
+  .privacy-strip { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; margin-top: 24px; display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; text-align: center; }
+  .privacy-strip div { min-width: 150px; }
+  .privacy-strip b { display: block; color: var(--green); font-size: 15px; }
+  .privacy-strip span { color: var(--dim); font-size: 13px; }
+
+  .honest { background: var(--card); border-left: 3px solid var(--blue); border-radius: 8px; padding: 18px 20px; margin-top: 24px; }
+  .honest h3 { font-size: 15px; margin-bottom: 6px; }
+  .honest p { color: var(--muted); font-size: 14px; }
+
+  footer { padding: 36px 0 48px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; text-align: center; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>The internet knows what you'll pay.<br><em>Now you'll know what it's charging everyone else.</em></h1>
+    <p class="sub">Price Parity is a free Chrome extension that compares the price a store shows <b>you</b> with the price it shows an anonymous shopper — and blocks the trackers that make rigged pricing possible.</p>
+    <a class="cta" href="#install" id="cta-btn">Add to Chrome — Free</a>
+    <div class="cta-note">No account. No data collection. Open source.</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="demo" aria-label="Example price check">
+    <div class="row">
+      <div class="pcard you"><div class="lab">YOU SEE</div><div class="val">$67.99</div></div>
+      <div class="vs">vs</div>
+      <div class="pcard anon"><div class="lab">ANONYMOUS SEES</div><div class="val">$59.99</div></div>
+    </div>
+    <div class="verdict">You're being shown a HIGHER price than an anonymous shopper — 13.3% more. Try incognito mode, clearing this site's cookies, or logging out before you buy.</div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Personalized pricing is real — and it targets your wallet</h2>
+    <p class="lead">Retailers, airlines, and ticket sites use your cookies, purchase history, and browsing behavior to calculate what <b>you specifically</b> will tolerate paying. The people with the least room in their budget often get the worst prices. Price Parity puts the receipts in front of you.</p>
+    <div class="feats">
+      <div class="feat"><div class="ico">⚖️</div><h3>Price A/B Check</h3><p>One click fetches the same product with zero cookies and shows both prices side by side. Same product. Same second. No place to hide.</p></div>
+      <div class="feat"><div class="ico">🛡️</div><h3>Tracking-Signal Shield</h3><p>Blocks 36 data-broker networks, strips tracking parameters from links, and sends the legally binding GPC opt-out signal — automatically.</p></div>
+      <div class="feat"><div class="ico">📈</div><h3>Price Hike Alerts</h3><p>Remembers prices of products you've viewed (only on your device). If one quietly goes up on your return, a banner calls it out.</p></div>
+    </div>
+    <div class="privacy-strip">
+      <div><b>0</b><span>accounts required</span></div>
+      <div><b>0 bytes</b><span>of your data collected</span></div>
+      <div><b>100%</b><span>on-device storage</span></div>
+      <div><b>Open</b><span>source code</span></div>
+    </div>
+    <div class="honest">
+      <h3>What it can't do (told to you straight)</h3>
+      <p>Price Parity detects cookie- and account-based personalization — the most common kind. Pricing based on your IP location can't be caught without a proxy (it's on the roadmap as a Pro feature). Some sites block anonymous requests entirely; when that happens we say so instead of inventing numbers.</p>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Get it</h2>
+    <p class="lead">Free on the Chrome Web Store. The core features are free forever — that's the point. A future Pro tier will fund development with advanced tools (regional price comparison, tracked-product alerts), never with your data.</p>
+    <p style="margin-top:20px"><a class="cta" href="CHROME_WEB_STORE_URL_HERE">Add to Chrome — Free</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Price Parity · Built by one developer for everyone getting nickel-and-dimed by algorithms.<br>
+    <a href="privacy.html">Privacy policy</a> — the short version: we never see your data, period.
+  </div>
+</footer>
+
+</body>
+</html>
